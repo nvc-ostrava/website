@@ -1,0 +1,94 @@
+/* Site styles — layered on top of Bootstrap 5 */
+
+:root {
+  --site-accent: #3d6b5a;       /* muted green */
+  --site-accent-dark: #2f5446;
+  --site-bg-alt: #f6f4ef;       /* warm off-white */
+  --site-text: #2b2b2b;
+
+  --bs-body-color: var(--site-text);
+  --bs-link-color: var(--site-accent);
+  --bs-link-color-rgb: 61, 107, 90;
+  --bs-link-hover-color: var(--site-accent-dark);
+  --bs-link-hover-color-rgb: 47, 84, 70;
+}
+
+html {
+  scroll-padding-top: 4.5rem; /* keep anchors clear of the sticky navbar */
+}
+
+body {
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons in the accent colour */
+.btn-primary {
+  --bs-btn-bg: var(--site-accent);
+  --bs-btn-border-color: var(--site-accent);
+  --bs-btn-hover-bg: var(--site-accent-dark);
+  --bs-btn-hover-border-color: var(--site-accent-dark);
+  --bs-btn-active-bg: var(--site-accent-dark);
+  --bs-btn-active-border-color: var(--site-accent-dark);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--site-accent);
+  --bs-btn-border-color: var(--site-accent);
+  --bs-btn-hover-bg: var(--site-accent);
+  --bs-btn-hover-border-color: var(--site-accent);
+  --bs-btn-active-bg: var(--site-accent-dark);
+  --bs-btn-active-border-color: var(--site-accent-dark);
+}
+
+/* Navbar */
+.navbar-brand {
+  font-weight: 600;
+  color: var(--site-accent);
+}
+
+/* Intro */
+.page-intro {
+  padding: 4rem 0 3rem;
+}
+
+.page-intro h1 {
+  font-size: calc(1.6rem + 1.2vw);
+  margin-bottom: 1rem;
+}
+
+/* Sections */
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background-color: var(--site-bg-alt);
+}
+
+.section h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* Subtitle right under the main heading (from content/uvod.md) */
+.page-intro h1 + p {
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+/* Rendered Markdown: no trailing gap after the last element */
+[data-md] > :last-child {
+  margin-bottom: 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid #e3e0d8;
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+  color: #6c6c6c;
+}
