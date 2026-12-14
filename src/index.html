@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tréninková skupina NVC Ostrava</title>
+  <meta name="description" content="Svépomocná tréninková skupina nenásilné komunikace (NVC) v Ostravě. Přijímáme nové členy.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg border-bottom bg-body sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#top">NVC Ostrava</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Otevřít menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#setkani">Setkání</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pro-koho">Pro koho</a></li>
+          <li class="nav-item"><a class="nav-link" href="#terminy">Termíny a místo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prispevek">Příspěvek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prihlaska">Přihláška</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!--
+    Content lives in content/*.md. At build time each empty element
+    with data-md is filled with that file's rendered Markdown (build.mjs).
+  -->
+  <main id="top">
+
+    <header class="page-intro">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <div data-md="content/uvod.md"></div>
+            <a href="#prihlaska" class="btn btn-primary mt-2">Chci se přihlásit</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="setkani" class="section section-alt">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/setkani.md"></div></div></div>
+    </section>
+
+    <section id="pro-koho" class="section">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/pro-koho.md"></div></div></div>
+    </section>
+
+    <section id="terminy" class="section section-alt">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/terminy.md"></div></div></div>
+    </section>
+
+    <section id="prispevek" class="section">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/prispevek.md"></div></div></div>
+    </section>
+
+    <section id="prihlaska" class="section section-alt">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/prihlaska.md"></div></div></div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container"><div class="row"><div class="col-lg-8" data-md="content/kontakt.md"></div></div></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>&copy; 2026 Tréninková skupina nenásilné komunikace Ostrava</span>
+      <span>Dobrovolná soukromá aktivita</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

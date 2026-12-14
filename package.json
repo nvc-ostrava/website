@@ -1,0 +1,12 @@
+{
+  "name": "nvc-ostrava",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "bash deploy.sh"
+  },
+  "devDependencies": {
+    "marked": "12.0.2"
+  }
+}

@@ -1,0 +1,34 @@
+// Builds the static site into dist/.
+// Copies src/ and fills every empty <tag data-md="file.md"></tag>
+// in src/index.html with that Markdown file rendered to HTML.
+import { readFile, writeFile, cp, rm } from 'node:fs/promises';
+import { marked } from 'marked';
+
+const SRC = 'src';
+const OUT = 'dist';
+
+function render(md) {
+  const withoutComments = md.replace(/<!--[\s\S]*?-->/g, ''); // drafts stay out of the output
+  return marked
+    .parse(withoutComments)
+    .replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1')
+    .trim();
+}
+
+await rm(OUT, { recursive: true, force: true });
+await cp(SRC, OUT, { recursive: true });
+
+const template = await readFile(`${SRC}/index.html`, 'utf8');
+const slot = /(<(\w+)\b[^>]*\bdata-md="([^"]+)"[^>]*>)\s*(<\/\2>)/g;
+
+const files = [...template.matchAll(slot)].map((m) => m[3]);
+const rendered = Object.fromEntries(
+  await Promise.all(files.map(async (f) => [f, render(await readFile(f, 'utf8'))]))
+);
+
+const html = template.replace(slot, (_, open, _tag, file, close) =>
+  `${open}\n${rendered[file]}\n${close}`
+);
+
+await writeFile(`${OUT}/index.html`, html);
+console.log(`Built ${OUT}/index.html from ${files.length} Markdown files.`);
