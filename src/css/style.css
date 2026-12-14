@@ -92,19 +92,3 @@ h1, h2, h3 {
   font-size: 0.9rem;
   color: #6c6c6c;
 }
-
-/* Embedded Google Form (content/prihlaska.md) */
-.form-embed {
-  margin: 1.5rem 0;
-  border: 1px solid #e3e0d8;
-  border-radius: 0.5rem;
-  overflow: hidden;
-  background: #fff;
-}
-
-.form-embed iframe {
-  display: block;
-  width: 100%;
-  height: 2600px; /* long single-page form; scrolls inside if taller */
-  border: 0;
-}
