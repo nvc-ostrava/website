@@ -11,7 +11,7 @@ function render(md) {
   const withoutComments = md.replace(/<!--[\s\S]*?-->/g, ''); // drafts stay out of the output
   return marked
     .parse(withoutComments)
-    .replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1')
+    .replace(/<a ((?:(?!target=)[^>])*?)href="(https?:)/g, '<a $1target="_blank" rel="noopener" href="$2')
     .trim();
 }
 
