@@ -1,0 +1,11 @@
+# Node runs only inside this container — nothing is installed on the host.
+services:
+  site:
+    image: node:20-alpine
+    working_dir: /site
+    volumes:
+      - .:/site
+    environment:
+      - HOME=/tmp
+      - npm_config_cache=/tmp/.npm
+      - npm_config_update_notifier=false

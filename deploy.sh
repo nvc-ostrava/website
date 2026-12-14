@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds the site and commits dist/ to the gh-pages branch.
+# Commits the already built dist/ to the gh-pages branch (run `make deploy`).
 # Does not push — run `git push origin gh-pages` afterwards.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 BRANCH=gh-pages
 
-npm run build
+if [ ! -f dist/index.html ]; then echo "dist/ is missing — run make build first" >&2; exit 1; fi
 
 SOURCE_REV=$(git rev-parse --short HEAD 2>/dev/null || echo "uncommitted")
 if [ -n "$(git status --porcelain -- src content build.mjs)" ]; then
