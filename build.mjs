@@ -1,7 +1,7 @@
 // Builds the static site into dist/.
 // Copies src/ and fills every empty <tag data-md="file.md"></tag>
 // in src/index.html with that Markdown file rendered to HTML.
-import { readFile, writeFile, cp, rm } from 'node:fs/promises';
+import { readFile, writeFile, readdir, cp, rm } from 'node:fs/promises';
 import { marked } from 'marked';
 
 const SRC = 'src';
@@ -23,6 +23,22 @@ const template = await readFile(`${SRC}/index.html`, 'utf8');
 const slot = /(<(\w+)\b[^>]*\bdata-md="([^"]+)"[^>]*>)\s*(<\/\2>)/g;
 
 const files = [...template.matchAll(slot)].map((m) => m[3]);
+
+// Every data-md element must be empty, otherwise the regex above skips it
+// and the section would silently ship without its Markdown.
+const allSlots = [...template.matchAll(/\bdata-md="([^"]+)"/g)].map((m) => m[1]);
+const notEmpty = allSlots.filter((f) => !files.includes(f));
+if (notEmpty.length) {
+  throw new Error(`src/index.html: these data-md elements must be empty: ${notEmpty.join(', ')}`);
+}
+
+const unused = (await readdir('content'))
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => `content/${f}`)
+  .filter((f) => !files.includes(f));
+for (const f of unused) {
+  console.warn(`Warning: ${f} is not used anywhere in src/index.html, so it won't appear on the site.`);
+}
 const rendered = Object.fromEntries(
   await Promise.all(files.map(async (f) => [f, render(await readFile(f, 'utf8'))]))
 );

@@ -1,7 +1,7 @@
 # Node runs only inside this container — nothing is installed on the host.
 services:
   site:
-    image: node:20-alpine
+    image: node:24-alpine
     working_dir: /site
     volumes:
       - .:/site
