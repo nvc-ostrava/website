@@ -27,3 +27,10 @@ site and commits `dist/` to the `gh-pages` branch, which GitHub Pages serves.
  - SEO and social-preview tags are in the `<head>` of `src/index.html`.
    The share image is `src/img/og-image.png` (1200×630).
  - `robots.txt` is in `src/`; `build.mjs` writes `sitemap.xml` with the build date.
+
+## Notes
+
+ - Bootstrap 5.3.3 is served from `src/vendor/` (no CDN). Only its CSS and the
+   JS for the mobile menu are used.
+ - Every `data-md` element in `src/index.html` must stay empty. The build fails
+   if it isn't, and warns about `content/*.md` files that no section uses.
