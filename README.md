@@ -3,6 +3,16 @@ Tréninková skupina NVC Ostrava
 
 Static one-page site. Text lives in `content/*.md`, layout in `src/`.
 
+## Editing text
+
+ - Each section of the page is one file in `content/`. Edit it in Markdown and
+   push to `main`; the site updates in about a minute.
+ - Anything inside `<!-- … -->` is a draft note: it stays in the file but never
+   appears on the site.
+ - To add a new section: create `content/<name>.md`, then in `src/index.html`
+   add an empty `<section id="<name>" …><div data-md="content/<name>.md"></div></section>`
+   (copy an existing one) and, if it should be in the menu, a `<li>` nav link.
+
 ## Requirements
  - Docker (Node runs only inside a container)
 
@@ -18,7 +28,12 @@ make serve    # build and preview at http://localhost:8000
 Push to `main` — GitHub Actions (`.github/workflows/deploy.yml`) builds the
 site and commits `dist/` to the `gh-pages` branch, which GitHub Pages serves.
 
-`make deploy` does the same commit locally (without pushing).
+`make deploy` does the same commit locally (without pushing). Don't push
+`gh-pages` by hand: the next CI deploy would conflict with it. Let CI do it.
+
+The workflow also runs on 1 January to refresh the footer year. GitHub pauses
+scheduled workflows after 60 days without commits; re-enable it under
+Actions → Deploy if that happens (or just push any change).
 
 ## Domain & SEO
 
