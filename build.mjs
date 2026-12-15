@@ -6,6 +6,7 @@ import { marked } from 'marked';
 
 const SRC = 'src';
 const OUT = 'dist';
+const SITE_URL = 'https://nenasilnaostrava.cz/';
 
 function render(md) {
   const withoutComments = md.replace(/<!--[\s\S]*?-->/g, ''); // drafts stay out of the output
@@ -31,4 +32,11 @@ const html = template.replace(slot, (_, open, _tag, file, close) =>
 );
 
 await writeFile(`${OUT}/index.html`, html);
+
+const today = new Date().toISOString().slice(0, 10);
+await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${SITE_URL}</loc><lastmod>${today}</lastmod></url>
+</urlset>
+`);
 console.log(`Built ${OUT}/index.html from ${files.length} Markdown files.`);
