@@ -7,6 +7,7 @@ import { marked } from 'marked';
 const SRC = 'src';
 const OUT = 'dist';
 const SITE_URL = 'https://nenasilnaostrava.cz/';
+const FIRST_YEAR = 2026; // footer shows e.g. "2026–2027"
 
 function render(md) {
   const withoutComments = md.replace(/<!--[\s\S]*?-->/g, ''); // drafts stay out of the output
@@ -27,9 +28,12 @@ const rendered = Object.fromEntries(
   await Promise.all(files.map(async (f) => [f, render(await readFile(f, 'utf8'))]))
 );
 
-const html = template.replace(slot, (_, open, _tag, file, close) =>
-  `${open}\n${rendered[file]}\n${close}`
-);
+const year = new Date().getFullYear();
+const years = year > FIRST_YEAR ? `${FIRST_YEAR}–${year}` : `${FIRST_YEAR}`;
+
+const html = template
+  .replace(slot, (_, open, _tag, file, close) => `${open}\n${rendered[file]}\n${close}`)
+  .replaceAll('{{YEARS}}', years);
 
 await writeFile(`${OUT}/index.html`, html);
 
