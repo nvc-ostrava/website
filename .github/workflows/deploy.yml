@@ -20,8 +20,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install Task
+        uses: go-task/setup-task@v2
+        with:
+          version: 3.x
+
       - name: Build
-        run: make build
+        run: task build
 
       - name: Commit to gh-pages
         run: |

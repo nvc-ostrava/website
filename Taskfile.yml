@@ -1,0 +1,42 @@
+# Run `task` to list tasks. Node runs only inside Docker (docker-compose.yml).
+version: '3'
+
+vars:
+  RUN: docker compose run --rm --user {{.UID}}:{{.GID}} site
+  UID:
+    sh: id -u
+  GID:
+    sh: id -g
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  build:
+    desc: Render content/*.md + src/ into dist/
+    cmds:
+      - '{{.RUN}} sh -c "npm ci --no-audit --no-fund --loglevel=error && node build.mjs"'
+
+  serve:
+    desc: Build, then preview dist/ at http://localhost:8000
+    deps: [build]
+    cmds:
+      - python3 -m http.server 8000 --directory dist
+
+  deploy:
+    desc: Build and commit dist/ to the gh-pages branch locally (no push; CI normally does this)
+    deps: [build]
+    cmds:
+      - ./deploy.sh
+
+  clean:
+    desc: Remove dist/ and node_modules/
+    cmds:
+      - rm -rf dist node_modules
+
+  og-image:
+    desc: Re-render src/img/og-image.png from design/og-image.html (needs chromium on the host)
+    cmds:
+      - chromium --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot={{.ROOT_DIR}}/src/img/og-image.png file://{{.ROOT_DIR}}/design/og-image.html
