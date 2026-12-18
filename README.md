@@ -44,6 +44,8 @@ Actions → Deploy if that happens (or just push any change).
    The share image is `src/img/og-image.png` (1200×630), rendered from
    `design/og-image.html` with `task og-image`.
  - `robots.txt` is in `src/`; `build.mjs` writes `sitemap.xml` with the build date.
+ - After each deploy that changes the site, CI pings IndexNow (Seznam, Bing,
+   Yandex, …). The key file is `src/ae6f7cd730e7f0fd18754463cda5dc0f.txt`.
 
 ## Notes
 

@@ -46,6 +46,9 @@ for commands.
 - Node runs only in Docker through `task`. Leave the host without npm installs.
 - `src/CNAME` must stay. The deploy replaces the whole `gh-pages` branch, and
   without it the custom domain drops.
+- `src/ae6f7cd730e7f0fd18754463cda5dc0f.txt` is the IndexNow key. Its name must
+  match `INDEXNOW_KEY` in `.github/workflows/deploy.yml`, which notifies
+  Seznam, Bing and others after each deploy that changes the site.
 - Keep the stack plain: static HTML, Bootstrap from `src/vendor/`, and
   Markdown rendered by `build.mjs`. Propose a framework or a CDN only with a
   strong reason.
