@@ -29,6 +29,7 @@ jobs:
         run: task build
 
       - name: Commit to gh-pages
+        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
@@ -37,5 +38,19 @@ jobs:
           else
             echo "gh-pages does not exist yet, creating it"
           fi
+          BEFORE=$(git rev-parse -q --verify gh-pages || echo none)
           ./deploy.sh
           git push origin gh-pages
+          if [ "$BEFORE" != "$(git rev-parse gh-pages)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      # Tells Seznam, Bing (+ DuckDuckGo, Yahoo, Ecosia), Yandex, Naver and Yep that the page changed.
+      # The key must match the file src/<key>.txt. A failed ping doesn't fail the deploy.
+      - name: Notify search engines (IndexNow)
+        if: steps.publish.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ae6f7cd730e7f0fd18754463cda5dc0f
+        run: |
+          sleep 90 # let GitHub Pages publish the new version first
+          curl -sS --fail-with-body -o /dev/null -w "IndexNow: HTTP %{http_code}\n" \
+            "https://api.indexnow.org/indexnow?url=https://nenasilnaostrava.cz/&key=${INDEXNOW_KEY}"
