@@ -14,6 +14,8 @@ function render(md) {
   return marked
     .parse(withoutComments)
     .replace(/<a ((?:(?!target=)[^>])*?)href="(https?:)/g, '<a $1target="_blank" rel="noopener" href="$2')
+    // Czech typography: keep "13. ledna", "1. patro" on one line (text only, not inside tags).
+    .replace(/>[^<]+</g, (text) => text.replace(/(\d\.) (?=\p{L})/gu, '$1&nbsp;'))
     .trim();
 }
 

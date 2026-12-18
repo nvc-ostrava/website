@@ -2,8 +2,7 @@
 
 **Termíny:** v roce 2027 plánujeme 10 tříhodinových setkání, vždy druhou středu v měsíci od 16:30 do 19:30 (v červenci a srpnu je pauza):
 
-<!-- \. za prvním číslem řádku: jinak z toho Markdown udělá číslovaný seznam. &nbsp; drží den a měsíc na jednom řádku. -->
-- 13\.&nbsp;ledna, 10.&nbsp;února, 10.&nbsp;března, 14.&nbsp;dubna, 12.&nbsp;května, 9.&nbsp;června
-- 8\.&nbsp;září, 13.&nbsp;října, 10.&nbsp;listopadu, 8.&nbsp;prosince
+- první pololetí: 13. ledna, 10. února, 10. března, 14. dubna, 12. května, 9. června
+- druhé pololetí: 8. září, 13. října, 10. listopadu, 8. prosince
 
 **Místo:** Tutorie, z.s., 30. dubna 3060/4, Moravská Ostrava (vstup z ulice Nádražní), 1. patro.

@@ -27,6 +27,10 @@ for commands.
 - Use text the owner supplies verbatim, including word order and number
   formatting. When part of it looks broken (a cut-off date, a stray
   fragment), ask instead of guessing or restoring older wording.
+- Keep `content/*.md` readable plain text for the owners, with no `&nbsp;`,
+  backslash escapes or HTML for typography. `build.mjs` already joins "13. ledna"
+  with a non-breaking space. A list item that starts with a number ("- 8. září")
+  becomes a numbered list, so start such items with a word.
 - Some facts appear in more than one place. When one changes, update every
   place in the same PR:
 
